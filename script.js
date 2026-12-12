@@ -1,4 +1,10 @@
-const rounds = 1;
+// Connection for js to html
+const humanChoice = document.querySelector(".returnChoice");
+humanChoice.addEventListener(event, () => {
+    
+})
+
+const rounds = 5;
 
 const getComputerChoice = () => {
     let result = Math.random();
@@ -13,9 +19,7 @@ const getComputerChoice = () => {
     }
 };
 
-const getHumanChoice = () => {
-    return prompt("Enter rock,paper, or scissors"); 
-};
+
 
 
 // Bigger functions
