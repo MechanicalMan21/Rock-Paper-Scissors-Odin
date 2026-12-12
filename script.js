@@ -1,4 +1,4 @@
-const rounds = 5;
+const rounds = 1;
 
 const getComputerChoice = () => {
     let result = Math.random();
