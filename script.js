@@ -1,8 +1,11 @@
 // Connection for js to html
 const humanChoice = document.querySelector(".returnChoice");
-humanChoice.addEventListener(event, () => {
+humanChoice.addEventListener("click", (event) => {
     
 })
+
+const message = document.querySelector(".message");
+const result = document.querySeldector(".result");
 
 const rounds = 5;
 
@@ -37,13 +40,13 @@ function playGame() {
 
     if (humanScore < computerScore) {
         // Player loses
-        console.log("You lost! Play again?");
+        result.textContent = "You lost! Play again?";
     }
     else if (humanScore > computerScore) {
-        console.log("Congratulations! You Won! Play again?");
+        result.textContent = "Congratulations! You Won! Play again?";
     }
     else {
-        console.log("Tie! Play again?");
+        result.textContent = "Tie! Play again?";
     }
 
     function playRound(humanChoice, cpuChoice) {
