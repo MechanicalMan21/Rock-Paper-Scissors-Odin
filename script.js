@@ -24,14 +24,22 @@ const getComputerChoice = () => {
 
 
 
-
 // Bigger functions
 
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
+
+    const isMaxScore = () => {
+        if (humanScore <= 5 || computerScore <= 5) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    } 
     
-    for (let i = 0; i < rounds; i++) {
+    while (!isMaxScore)
         playRound(getHumanChoice(), getComputerChoice());
     }
 
@@ -87,7 +95,7 @@ function playGame() {
     }
 
 }
-}
+
 
 
 // int main
