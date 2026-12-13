@@ -5,7 +5,7 @@ humanChoice.addEventListener("click", (event) => {
 })
 
 const message = document.querySelector(".message");
-const result = document.querySeldector(".result");
+const result = document.querySelector(".result");
 
 const rounds = 5;
 
@@ -53,36 +53,36 @@ function playGame() {
     let formattedChoice = humanChoice.toLowerCase();
         // User Chooses Rock
     if (formattedChoice == "rock" && cpuChoice == "rock") {
-        console.log("Tie!");
+        message.textContent = "Tie!";
     } 
     else if(formattedChoice == "rock" && cpuChoice == "paper") {
-        console.log("You Lost! Rock loses to Paper");
+        message.textContent = "You Lost! Rock loses to Paper";
         computerScore++;
     }
     else if(formattedChoice == "rock" && cpuChoice == "scissors") {
-        console.log("You Won! Rock beats Scissors!");
+        message.textContent = "You Won! Rock beats Scissors!";
         humanScore++;
     }   // User chooses Paper
     else if(formattedChoice == "paper" && cpuChoice == "rock") {
-        console.log("You Won! Paper beats Rock!");
+        message.textContent = "You Won! Paper beats Rock!";
         humanScore++;
     }
     else if(formattedChoice == "paper" && cpuChoice == "scissors") {
-        console.log("You Lost! Paper loses to Scissors");
+        message.textContent = "You Lost! Paper loses to Scissors";
         computerScore++;
     }
     else if(formattedChoice == "paper" && cpuChoice == "paper") {
-        console.log("Tie!");
+        message.textContent = "Tie!";
     }   // User chooses Scissors
     else if(formattedChoice == "scissors" && cpuChoice == "scissors") {
-        console.log("Tie!");
+        message.textContent = "Tie!";
     }
     else if(formattedChoice == "scissors" && cpuChoice == "paper") {
-        console.log("You Won! Scissors beats Paper!") 
+        message.textContent = "You Won! Scissors beats Paper!"; 
         humanScore++;
     }
     else if(formattedChoice == "scissors" && cpuChoice == "rock") {
-        console.log("You Lost! Scissors loses to Rock");
+        message.textContent = "You Lost! Scissors loses to Rock";
         computerScore++;
     }
 
