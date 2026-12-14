@@ -57,9 +57,6 @@ function playGame() {
     else if (humanScore > computerScore && isMaxScore()) {
         result.textContent = "Congratulations! You Won! Play again?";
     }
-    else if (isMaxScore()){
-        result.textContent = "Tie! Play again?";
-    }
 
     function playRound(humanChoice, cpuChoice) {
     let formattedChoice = humanChoice.toLowerCase();
