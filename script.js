@@ -1,8 +1,5 @@
 // Connection for js to html
 const humanChoice = document.querySelector(".returnChoice");
-humanChoice.addEventListener("click", (event) => {
-    
-})
 
 const message = document.querySelector(".message");
 const result = document.querySelector(".result");
@@ -29,22 +26,20 @@ const getComputerChoice = () => {
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
-
-    const isMaxScore = () => {
-        if (humanScore <= 5 || computerScore <= 5) {
-            return true;
-        }
-        else {
-            return false;
-        }
-    } 
     
-    while (!isMaxScore)
-        playRound(getHumanChoice(), getComputerChoice());
-    }
+    humanChoice.addEventListener("click", (event) => {
 
-    console.log("Your Score: " + humanScore);
-    console.log("CPU Score: " + computerScore);
+        if (event.target.tagName === "BUTTON") {
+
+        const playerSelection = event.target.textContent;
+        playRound(playerSelection, getComputerChoice());
+        console.log("Your Score: " + humanScore);
+        console.log("CPU Score: " + computerScore);
+
+        }
+    })
+        
+
 
     if (humanScore < computerScore) {
         // Player loses
@@ -93,6 +88,8 @@ function playGame() {
         message.textContent = "You Lost! Scissors loses to Rock";
         computerScore++;
     }
+
+}
 
 }
 
