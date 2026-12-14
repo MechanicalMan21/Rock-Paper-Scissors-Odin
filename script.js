@@ -26,6 +26,15 @@ const getComputerChoice = () => {
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
+
+    const isMaxScore = () => {
+        if (humanScore >= 5 || computerScore >= 5) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    } 
     
     humanChoice.addEventListener("click", (event) => {
 
@@ -41,14 +50,14 @@ function playGame() {
         
 
 
-    if (humanScore < computerScore) {
+    if (humanScore < computerScore && isMaxScore()) {
         // Player loses
         result.textContent = "You lost! Play again?";
     }
-    else if (humanScore > computerScore) {
+    else if (humanScore > computerScore && isMaxScore()) {
         result.textContent = "Congratulations! You Won! Play again?";
     }
-    else {
+    else if (isMaxScore()){
         result.textContent = "Tie! Play again?";
     }
 
