@@ -45,18 +45,18 @@ function playGame() {
         console.log("Your Score: " + humanScore);
         console.log("CPU Score: " + computerScore);
 
+        // Final result checker/message
+        if (humanScore < computerScore && isMaxScore()) {
+        // Player loses
+        result.textContent = "You lost! Play again?";
+        }
+        else if (humanScore > computerScore && isMaxScore()) {
+        result.textContent = "Congratulations! You Won! Play again?";
+        }
+
         }
     })
         
-
-
-    if (humanScore < computerScore && isMaxScore()) {
-        // Player loses
-        result.textContent = "You lost! Play again?";
-    }
-    else if (humanScore > computerScore && isMaxScore()) {
-        result.textContent = "Congratulations! You Won! Play again?";
-    }
 
     function playRound(humanChoice, cpuChoice) {
     let formattedChoice = humanChoice.toLowerCase();
