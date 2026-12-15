@@ -1,10 +1,9 @@
 // Connection for js to html
 const humanChoice = document.querySelector(".returnChoice");
-
 const message = document.querySelector(".message");
 const result = document.querySelector(".result");
-
-const rounds = 5;
+const playerPoints = document.querySelector(".playerPoints");
+const cpuPoints = document.querySelector(".cpuPoints");
 
 const getComputerChoice = () => {
     let result = Math.random();
@@ -42,8 +41,8 @@ function playGame() {
 
         const playerSelection = event.target.textContent;
         playRound(playerSelection, getComputerChoice());
-        console.log("Your Score: " + humanScore);
-        console.log("CPU Score: " + computerScore);
+        playerPoints.textContent = "Your Score: " + humanScore;
+        cpuPoints.textContent = "CPU Score: " + computerScore;
 
         // Final result checker/message
         if (humanScore < computerScore && isMaxScore()) {
